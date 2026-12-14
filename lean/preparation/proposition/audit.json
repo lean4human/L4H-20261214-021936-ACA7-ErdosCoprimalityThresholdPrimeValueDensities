@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "当 m=2 时，唯一被求 gcd 的项为 2ⁿ−1。n=1 得 h(1)=2。n≥2 时 2ⁿ−1≥3，所有正指数中仅 n=1 受 m≥2 与 m>2 的差异影响。",
+      "clause": "threshold",
+      "conclusion": "自然数上的 sInf 在非空候选集取其最小元。于是 h(n) 给出共同 gcd 首次等于 1 的端点，与原刊最小整数的要求吻合。",
+      "definitions": "Finset.Icc 2 m 包含端点 2 和 m，Finset.gcd 将函数 a ↦ aⁿ−1 应用于所有这些底数。原刊引理由共同整除它们的一个素数出发，明确是整体 gcd。",
+      "dependencies": "Finset.gcd 是整批求值的 gcd。重复值不影响共同整除性，因此固定上游用 image 再取 gcd 的方式在相同有限端点处等价。",
+      "hypotheses": "条件 2≤m 保证候选端点的底数区间非空。n≥1 由后续计数区间实现，保证 aⁿ−1 按通常整数值计算。",
+      "nonvacuity": "原刊引理给出 m=n+1 可行。共同素因子 q 必须大于 n+1，否则底数 q 给出余数 −1。模 q 时 1 至 n+1 都是 xⁿ−1 的根，与次数 n 冲突。",
+      "quantifiers": "每个正整数 n 都有自己的最小端点。对固定 n、m，取从 2 到 m 的每个整数底数 a 的幂减一，一同参与 gcd。",
+      "scope_and_credit": "原刊印刷页 199 的 Lemma 和末段由 Erdős 给出这一定义。A(n) 由印刷页 200 定义为使 q−1 整除 n 的最大素数，其值只作背景比较。 https://users.renyi.hu/~p_erdos/1974-27.pdf#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "X=1 且 p=2 时比例为 1。X=0 对应空区间，极限只由 X 的任意充分大尾部决定。",
+      "clause": "count",
+      "conclusion": "frequency p X 是该纤维在全部正指数中的有限比例，精确对应双语题面中自然密度定义的左边。",
+      "definitions": "Finset.Icc 1 X 给出闭区间内的整数，filter 按 h(n)=p 保留指数，card 对保留的指数计数。分子和分母都转为实数。",
+      "dependencies": "只使用冻结稿中的 h 及 Mathlib 的 Icc、filter、card 和实数除法。固定上游 HasDensity 默认以 ℕ 的 Iio X 截断，其中恰有 X 项。",
+      "hypotheses": "对任意正整数 X，分母 X 等于窗口内全体正整数的数量。指数没有额外素性、奇偶性或互素条件。",
+      "nonvacuity": "例如 X=2 时 h(1)=2、h(2)=3，p=3 的比例为 1/2。实数除法保留分数，确实测量出现频率。",
+      "quantifiers": "先固定素数 p 和截断 X，再计入所有满足 1≤n≤X 且 h(n)=p 的 n。p 在每个计数内保持固定。",
+      "scope_and_credit": "对每个 X>0，固定上游的 Iio X 和这里的 Icc 1 X 仅因移去 0、添入 X 而不同，再考虑 n=1 的端点差异，两种分子最多差两项。比例差至多 2/X，极限一致。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/Data/Set/Density.lean",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "非素数不触发蕴含的结论。素数 2 的纤维仅含 n=1，密度为 0，说明存在性必须允许零密度。",
+      "clause": "prime-quantifier",
+      "conclusion": "证明目标准确回答逐素数密度存在。证明其否定等价于找出一个素数，并证明对每个实数候选极限相应的 Tendsto 都失败。",
+      "definitions": "qₖ 是原刊从小到大列出的素数，令 p 对应 qₖ 则两者覆盖相同取值索引。Lean 的 δ 是实数，对应双语定义的 δₚ。",
+      "dependencies": "p.Prime 来自 Mathlib 的 Nat.Prime。目标只要求各个固定素数的比例收敛，无需先构造密度序列或假设各纤维的密度和。",
+      "hypotheses": "对 p 的要求只有 Nat.Prime，素数 2 在内。计数中的正整数 n 可取任何奇偶性，也无需假设素数的出现比例为正。",
+      "nonvacuity": "素数 3 的纤维含有 n=2，因为 gcd(2²−1,3²−1)=gcd(3,8)=1 且端点 2 的 gcd 为 3。有限正例本身只核对定义。",
+      "quantifiers": "最外层 ∀ p 遍历自然数，p.Prime 蕴含该 p 的 ∃ δ。存在量词在全称量词之内，每个素数可用自己的密度。",
+      "scope_and_credit": "Erdős 印刷页 200 第二段的存在性是本条，紧接的密度之和为一是该段另一断言。Bloom 索引的第 770 题第一问亦单列这项存在性。 https://users.renyi.hu/~p_erdos/1974-27.pdf#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "删除 X=0 或改动有限多个 X 不会改变 atTop 下的收敛。固定有限个指数的成员变动也只给比例增加趋零的误差。",
+      "clause": "natural-limit",
+      "conclusion": "一个素数的所求极限存在恰好是其自然密度存在。由于频率介于零和一，任何实数极限都自动属于闭区间 [0,1]，允许取到端点。",
+      "definitions": "Filter.atTop 是自然数截断趋于无穷的滤子，nhds δ 是实数 δ 的邻域滤子，Tendsto 表示所选计数比例趋近 δ。",
+      "dependencies": "Tendsto、Filter.atTop 与 nhds 来自 Mathlib。上游的 Set.HasDensity 以同类滤子定义，固定声明可对照语义，证明仍为 sorry。",
+      "hypotheses": "截断 X 在 ℕ 上变化且最终为正，分母为实数 X。双语公式的趋近箭头对应完整序列，频率有界是定义的直接后果。",
+      "nonvacuity": "atTop 的每个尾部都包含无限多正整数 X。只验证有限个截断，或只展示一条收敛子序列，都不足以给出这里的 Tendsto。",
+      "quantifiers": "给定外层的 p 和所选 δ，收敛要求每个实数误差 ε>0 都有一个截断阈值，此后所有自然数 X 的频率都在该误差内。",
+      "scope_and_credit": "Erdős 对 A(n) 取值密度的未刊报告与 Zeng 针对阈值的部分估计都未证明或否证各素数取值的自然密度一概存在。Zeng 的声明也明确将该密度问题列为未解。 https://www.erdosproblems.com/forum/thread/770/proof-claims#proof-claim-133",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5e20f0c6bdfca2c605c568edfb852ae10104915305c6c5f01cf40aec095ecb87",
+  "repository": "lean4human/L4H-20261214-021936-ACA7-ErdosCoprimalityThresholdPrimeValueDensities",
+  "reviewer_operation": "site-review-XKFtycciW_qea_678eB6LBzD_9b1YWlHh1_x9TJFfHA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊扫描件第 3 页的 Lemma 与印刷页 199 末段确定 h 的整体 gcd 定义及有限性。第 4 页对应印刷页 200，第二段把已经自报的 A(n) 未刊结果和待证的 h(n) 逐素数密度分在相邻句中。同段 “I am sure that the density exists” 支持 conjecture 和 original-conjecture，未给出完整解答，故登记 open-question，来源为 research-paper，学科为 number-theory，Erdős Problems 是索引集合。出版书目 [Er74b] 与原刊作者、年份、卷页一致。Bloom 的引文定位到第 770 题第一问，固定状态记录支持 2025-08-31 的 open-as-of，编目与作者归属分别对应 Bloom 和 Erdős。Zeng 的 2026-07-24 声明第 133 条只报告阈值界与若干 h(n)=A(n) 的充分条件，并明确把密度列为未解，现有引文按背景处理。固定 Formal Conjectures 提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的对应声明以 sorry 占位。已核材料没有覆盖本站完整命题的外部证明或否证。审核坐标仍为 awaiting_review，适用的目标 CI 与同次产物、以及任何后续独立证明回执各自决定本站流程状态。 https://users.renyi.hu/~p_erdos/1974-27.pdf#page=4 https://www.erdosproblems.com/770 https://www.erdosproblems.com/forum/thread/770/proof-claims#proof-claim-133 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/770.lean#L38-L58",
+  "source_digest": "4556ccfd85618925da771cba78fc70fe31284f49e2e1c5a677a82238a3853935",
+  "target_id": "proposition"
+}
