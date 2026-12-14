@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "40f91d6eff89328d012506286320fc5b3bcbf2326942ba269b92ba0020dc3b4f",
-      "source": {
-        "revision": "1780fee0d87ceab21b3357acf8366bc6844e55ea",
-        "path": "README.md",
-        "sha256": "4556ccfd85618925da771cba78fc70fe31284f49e2e1c5a677a82238a3853935",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section II, printed page 200, paragraph beginning “I proved (unpublished)”.",
-        "prior_credit": "Paul Erdős posed the density question and reported a result for the statistic defined by shifted-prime divisibility.\n埃尔德什提出该密度问题，并报告了关于由素数减一的整除条件定义的统计量的一项结果。"
-      },
       "reading": {
         "en": {
           "statement": "Does the set of positive integers $n$ with $h(n)=p$ have a natural density for every prime $p$?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于整体互素阈值取素数值的密度猜想",
           "value": "这项猜想询问每个固定素数作为整体互素的最小右端点时，其出现比例是否有极限。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m=2 时 gcd 取单项 2ⁿ−1，故 h(1)=2，且 n≥2 时端点至少为 3。Lean 里的 X=0 给出空区间，atTop 在正截断成立的尾部决定极限。固定外部 h 的严格端点 m>2 只改变正指数 n=1 的取值。",
+        "correspondence": {
+          "conclusion": "对任一固定素数 p，存在一个可依赖于 p 的实数 δ，使计数 #{1≤n≤X : h(n)=p} 除以 X 趋向 δ。若要否证，须给出一个素数并证明其计数比例无任何实数极限。",
+          "correspondence": "对照管理回执第 3 修订，双语题名、来源、题面及定义逐字匹配冻结稿，回执的 Lean 表达式等于 Target.lean 中的命题体。KaTeX 0.19.1 对两种语言各 3 处题面公式、9 处定义公式共 24 处均严格解析并生成 HTML 和 MathML。两种语言公式集合一致。",
+          "definitions": "对每个正整数 n，h(n) 是从底数 2 到 m 的所有 aⁿ−1 的共同最大公约数首次等于 1 的端点 m。Lean 用闭区间 Finset.Icc 2 m 的整体 gcd 及自然数 sInf。原刊引理保证 m=n+1 可行。 https://users.renyi.hu/~p_erdos/1974-27.pdf#page=3",
+          "hypotheses": "p 遍历自然数中的所有素数，含 2。n 遍历计数窗口内的全部正整数，X 是趋于无穷的自然数截断。原问没有对 n 的奇偶性、对素数大小或对所求密度的正性加条件。",
+          "reviewer": "site-review-XKFtycciW_qea_678eB6LBzD_9b1YWlHh1_x9TJFfHA",
+          "scope": "本条是原刊密度段落的逐素数存在性，也是 Erdős Problems 第 770 题第一问。同段所列密度之和为一，以及后文的非发散性、大移位素数判据和阈值三的无穷性分别有自己的命题。A(n) 的未刊报告只覆盖 A(n) 取值的密度与密度和。 https://www.erdosproblems.com/770",
+          "source_statement": "Paul Erdős 单独署名的《Remarks on some problems in number theory》印刷版 Mathematica Balkanica 4（1974），197–202 页。第二节印刷页 199 末段定义 h，印刷页 200 第二段写道 “I can not prove that the density δₖ of integers with h(n) = qₖ exists.”，随后明确表示相信该密度存在。此处 qₖ 是按序列出的素数。原刊扫描件第 3、4 页分别对应印刷页 199、200。 https://users.renyi.hu/~p_erdos/1974-27.pdf#page=4"
+        },
+        "dependencies": "冻结声明仅 import Mathlib，使用 Finset.Icc、Finset.gcd、自然数 sInf、有限计数、实数除法和滤子收敛。固定外部声明 Erdos770.erdos_770.parts.i 的证明体是 sorry，文件头署名 The Formal Conjectures Authors，许可 Apache 2.0。该声明供交叉核对。本站公开准入仍以同一固定提交的必需 CI 与对应产物为准。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/770.lean#L38-L58",
+        "domains": "Lean 的 n、m、a、p、X 都在 ℕ，计数条件只纳入 n≥1。正数 a、n 下自然数减一与通常的整数运算一致。计数和 X 均转为 ℝ 再除，δ∈ℝ。比例位于闭区间零到一，因此收敛时的极限自动也在该区间。",
+        "evidence": {
+          "audit_sha256": "6d0480aae54ac6709814057af49a965e96b1d4a483cdd7c45d88f76cf18df105",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5e20f0c6bdfca2c605c568edfb852ae10104915305c6c5f01cf40aec095ecb87"
+        },
+        "nonvacuity": "若某素数 q 同时整除从 2 到 n+1 的 aⁿ−1，则 q≤n+1 时可取 a=q 矛盾。q>n+1 时模 q 下已有 1 到 n+1 共 n+1 个相异根，超过 xⁿ−1 的次数。故每个 h(n) 在正整数域都实际取得最小值，且 p=2、p=3 分别在 n=1、n=2 出现。 若最小端点 m 是合数，写成 2≤a,b<m 的乘积。任何此前共同素因子都使 aⁿ、bⁿ 模它等于 1，因而也整除 mⁿ−1，和端点最小性矛盾。",
+        "preparer": "site-publication-1780fee0d87ceab21b3357acf8366bc6844e55ea",
+        "reviewer": "site-review-XKFtycciW_qea_678eB6LBzD_9b1YWlHh1_x9TJFfHA",
+        "source_sha256": "4556ccfd85618925da771cba78fc70fe31284f49e2e1c5a677a82238a3853935",
+        "target_digest": "40f91d6eff89328d012506286320fc5b3bcbf2326942ba269b92ba0020dc3b4f"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section II, printed page 200, paragraph beginning “I proved (unpublished)”.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the density question and reported a result for the statistic defined by shifted-prime divisibility.\n埃尔德什提出该密度问题，并报告了关于由素数减一的整除条件定义的统计量的一项结果。",
+        "revision": "1780fee0d87ceab21b3357acf8366bc6844e55ea",
+        "sha256": "4556ccfd85618925da771cba78fc70fe31284f49e2e1c5a677a82238a3853935"
+      },
+      "state": "ready",
+      "target_digest": "40f91d6eff89328d012506286320fc5b3bcbf2326942ba269b92ba0020dc3b4f"
     }
   }
 }
