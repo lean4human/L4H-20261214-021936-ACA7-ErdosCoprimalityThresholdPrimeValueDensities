@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-021936-ACA7-ErdosCoprimalityThresholdPrimeValueDensities",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "40f91d6eff89328d012506286320fc5b3bcbf2326942ba269b92ba0020dc3b4f",
+      "source": {
+        "revision": "d5d15b3c08de7b106a36f3bc6e215db4b1c35298",
+        "path": "README.md",
+        "sha256": "4e6363a6a3c9737dc0e363a6f06def653b990b3d20deefdf6e9a9d1d6c5833fc",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section II, printed page 200, paragraph beginning “I proved (unpublished)”.",
+        "prior_credit": "Paul Erdős posed the density question and reported a result for the statistic defined by shifted-prime divisibility.\n埃尔德什提出该密度问题，并报告了关于由素数减一的整除条件定义的统计量的一项结果。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the set of positive integers $n$ with $h(n)=p$ have a natural density for every prime $p$?",
+          "title": "Erdős’s conjecture on the densities of prime values of the collective coprimality threshold",
+          "value": "This asks whether each fixed prime occurs as the first collectively coprime endpoint with a limiting proportion."
+        },
+        "zh": {
+          "statement": "对每个素数 $p$，满足 $h(n)=p$ 的正整数 $n$ 所成的集合是否都有自然密度？",
+          "title": "埃尔德什关于整体互素阈值取素数值的密度猜想",
+          "value": "这项猜想询问每个固定素数作为整体互素的最小右端点时，其出现比例是否有极限。"
+        }
+      }
+    }
+  }
 }
